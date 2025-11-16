@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Love Page</title>
+<style>
+ body {
+  margin: 0;
+  padding: 0;
+  font-family: "Tajawal", sans-serif;
+  /* بدل background color */
+  background-image: url('WhatsApp\ Image\ 2025-11-16\ at\ 16.43.50_4d38ca68.jpg'); /* هنا ضع رابط الصورة أو اسم الملف */
+  background-size: cover;  /* تغطي كامل الصفحة */
+  background-position: center; /* توسيط الصورة */
+  background-repeat: no-repeat; /* منع التكرار */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  flex-direction: column;
+}
+  .card {
+    background: rgb(255, 157, 157);
+    padding: 30px 40px;
+    width: 95%;
+    max-width: 600px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 0 25px rgba(0,0,0,0.2);
+    margin-top: 20px;
+  }
+  button {
+    background: #ff5f8f;
+    border: none;
+    padding: 15px 25px;
+    color: white;
+    font-size: 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 0 10px;
+  }
+  .hidden {
+    display: none;
+  }
+  .image-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+  }
+  #currentImage {
+    width: 300px;
+    height: auto;
+    border: 5px solid #ff5f8f;
+    border-radius: 15px;
+    margin: 0 15px;
+    transition: transform 0.5s ease; /* الحركة البطيئة */
+  }
+  input {
+    padding: 12px;
+    width: 85%;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    font-size: 18px;
+  }
+  iframe {
+    width: 560px;
+    max-width: 90%;
+    height: 315px;
+    border-radius: 15px;
+    margin-top: 20px;
+  }
+  .caption {
+    font-style: italic;
+    font-weight: bold;
+    margin-top: 10px;
+    font-size: 18px;
+  }
+</style>
+</head>
+<body>
+
+<!-- صفحة الباسورد -->
+<div class="card" id="loginCard">
+  <p>Enter the password:</p>
+  <input type="password" id="passwordInput" placeholder="Password"/>
+  <br/><br/>
+  <button type="button" onclick="checkPassword()">Enter🔒</button>
+  <p id="errorMsg" style="color:red; display:none;">The password is wrong😢</p>
+</div>
+
+<!-- الصفحة الأولى -->
+<div class="card hidden" id="page1">
+  <p>
+بصراحه شوفت فيديو في فكره الويب سايت ده ف قولت اعمله لبسبوسه قلبي.
+بحبك اوي يابسبوسه والله انتي كل حياتي و دنيتي و مقدرش علي زعلك ابدا ياروحي انا اسف علي كل حاجه حصلت وعد وعد وعد هصلح كل ده و مش هزعلك تاني ياروح قلبي .
+معنديش اغلي منك ف حياتي كلها يبسبوستي🌎
+<br>
+love u💞
+  </p>
+  <button type="button" onclick="nextPage()">Next💕</button>
+</div>
+
+<!-- صفحة الصور مع الفيديو فوقها -->
+<div class="card hidden" id="page2">
+  <h2>Our Memories💝</h2>
+  <h4>sha8aly el video</h4>
+  <!-- فيديو يوتيوب فوق الصور -->
+  <iframe id="loveVideo"
+    src="WhatsApp Video 2025-11-16 at 15.41.38_d9488999.mp4"
+    title="YouTube video player" frameborder="0"
+    allow="autoplay; encrypted-media" allowfullscreen>
+  </iframe>
+
+  <!-- الصورة مع أزرار جنبها -->
+  <div class="image-container">
+    <button type="button" onclick="prevImage()">⏪</button>
+    <img id="currentImage" src="WhatsApp Image 2025-11-16 at 15.15.59_d5e748ca.jpg" alt="Rose"/>
+    <button type="button" onclick="nextImage()">⏩</button>
+  </div>
+
+  <!-- النص تحت الصورة -->
+  <p class="caption">(I love you more than anything my love, I'm so sorry my girl💞)</p>
+</div>
+
+<script>
+  const correctPassword = "1032025"; // الباسورد
+  const images = [
+    "WhatsApp Image 2025-11-16 at 15.15.59_d5e748ca.jpg",
+    "WhatsApp Image 2025-11-16 at 16.14.49_9adb1f1b.jpg",
+    "WhatsApp Image 2025-11-16 at 15.15.59_18cfe4bf.jpg",
+    "WhatsApp Image 2025-11-16 at 15.15.58_f5178e6d.jpg",
+    "WhatsApp Image 2025-11-16 at 15.15.57_53625c8b.jpg",
+    "WhatsApp Image 2025-11-16 at 15.15.58_8c0b8bcb.jpg"
+  ];
+  let currentIndex = 0;
+
+  function checkPassword() {
+    const input = document.getElementById("passwordInput").value;
+    if(input === correctPassword){
+      document.getElementById("loginCard").classList.add("hidden");
+      document.getElementById("page1").classList.remove("hidden");
+    } else {
+      document.getElementById("errorMsg").style.display = "block";
+    }
+  }
+
+  function nextPage() {
+    document.getElementById("page1").classList.add("hidden");
+    document.getElementById("page2").classList.remove("hidden");
+    showImage();
+  }
+
+  function showImage() {
+    const img = document.getElementById("currentImage");
+    img.style.transform = "translateX(-20px)"; // حركة خفيفة
+    setTimeout(()=> { img.style.transform = "translateX(0px)"; }, 50);
+    img.src = images[currentIndex];
+  }
+
+  function nextImage() {
+    if(currentIndex < images.length - 1){
+      currentIndex++;
+      showImage();
+    }
+  }
+
+  function prevImage() {
+    if(currentIndex > 0){
+      currentIndex--;
+      showImage();
+    }
+  }
+</script>
+
+</body>
+</html>
